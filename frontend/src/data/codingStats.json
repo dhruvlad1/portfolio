@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "totals": {
     "solved": 817,
     "approx": false,
-    "contests": 51
+    "contests": 53
   },
   "platforms": {
     "leetcode": {
@@ -20,11 +20,11 @@
     "codechef": {
       "username": "dhruvcodes16",
       "url": "https://www.codechef.com/users/dhruvcodes16",
-      "rating": 1571,
-      "maxRating": 1571,
+      "rating": 1559,
+      "maxRating": 1574,
       "stars": 2,
       "solved": 93,
-      "contests": 14,
+      "contests": 16,
       "source": "live"
     },
     "codeforces": {
