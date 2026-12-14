@@ -30,18 +30,23 @@ function CodingStats() {
           const platform = codingStats.platforms[key]
           const contestFallback = key === 'leetcode' && platform.contestSource === 'fallback'
           const cached = platform.source === 'fallback' || contestFallback
-          const ratingText = platform.rating === null
-            ? <>max <NumberValue value={platform.maxRating} /></>
-            : <><NumberValue value={platform.rating} /> · max <NumberValue value={platform.maxRating} /></>
+          const hasRating = platform.rating !== null || platform.maxRating !== null
+          const ratingText = !hasRating
+            ? 'unrated'
+            : platform.rating === null
+              ? <>max <NumberValue value={platform.maxRating} /></>
+              : <><NumberValue value={platform.rating} /> · max <NumberValue value={platform.maxRating} /></>
           const standing = key === 'leetcode'
             ? platform.badge
             : key === 'codechef'
               ? `${platform.stars} star`
-              : platform.rank
+              : platform.rank || 'unrated'
           const accessibleStanding = stripMarkers(standing || '')
-          const ratingLabel = platform.rating === null
-            ? `maximum ${platform.maxRating}`
-            : `rating ${platform.rating}, maximum ${platform.maxRating}`
+          const ratingLabel = !hasRating
+            ? 'unrated'
+            : platform.rating === null
+              ? `maximum ${platform.maxRating}`
+              : `rating ${platform.rating}, maximum ${platform.maxRating}`
           const contestsLabel = platform.contests === null ? '' : `${platform.contests} contests attended, `
           const accessibleDescription = `${name}, ${platform.username}, ${ratingLabel}, ${accessibleStanding}, ${contestsLabel}${platform.solved} problems solved`
 

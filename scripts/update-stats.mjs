@@ -153,13 +153,14 @@ async function updateCodeChef(previous) {
 }
 
 async function updateCodeforces(previous) {
-  const infoResponse = await fetchWithRetries('https://codeforces.com/api/user.info?handles=laddhruv495')
+  const handle = encodeURIComponent(previous.username)
+  const infoResponse = await fetchWithRetries(`https://codeforces.com/api/user.info?handles=${handle}`)
   const info = await infoResponse.json()
   if (info.status !== 'OK' || !info.result?.[0]) throw new Error('user.info response did not contain user data')
-  const statusResponse = await fetchWithRetries('https://codeforces.com/api/user.status?handle=laddhruv495')
+  const statusResponse = await fetchWithRetries(`https://codeforces.com/api/user.status?handle=${handle}`)
   const status = await statusResponse.json()
   if (status.status !== 'OK' || !Array.isArray(status.result)) throw new Error('user.status response did not contain submissions')
-  const ratingResponse = await fetchWithRetries('https://codeforces.com/api/user.rating?handle=laddhruv495')
+  const ratingResponse = await fetchWithRetries(`https://codeforces.com/api/user.rating?handle=${handle}`)
   const ratingHistory = await ratingResponse.json()
   if (ratingHistory.status !== 'OK' || !Array.isArray(ratingHistory.result)) throw new Error('user.rating response did not contain contest history')
   const solved = new Set()
@@ -170,11 +171,11 @@ async function updateCodeforces(previous) {
   }
   const user = info.result[0]
   const next = { ...previous }
-  setIfValid(next, 'rating', Number(user.rating))
-  setIfValid(next, 'maxRating', Number(user.maxRating))
-  if (typeof user.rank === 'string' && user.rank) next.rank = user.rank
-  setIfValid(next, 'solved', solved.size)
-  setIfValid(next, 'contests', ratingHistory.result.length)
+  next.rating = Number.isFinite(user.rating) ? user.rating : null
+  next.maxRating = Number.isFinite(user.maxRating) ? user.maxRating : null
+  next.rank = typeof user.rank === 'string' && user.rank ? user.rank : null
+  next.solved = solved.size
+  next.contests = ratingHistory.result.length
   return next
 }
 
