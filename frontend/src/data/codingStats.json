@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "totals": {
-    "solved": 786,
+    "solved": 791,
     "approx": false,
     "contests": 46
   },
@@ -33,7 +33,7 @@
       "rating": null,
       "maxRating": null,
       "rank": null,
-      "solved": 32,
+      "solved": 37,
       "contests": 0,
       "source": "live"
     }
