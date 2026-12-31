@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "totals": {
-    "solved": 824,
+    "solved": 826,
     "approx": false,
     "contests": 46
   },
@@ -12,7 +12,7 @@
       "rating": 2000,
       "maxRating": 2000,
       "badge": "Knight",
-      "solved": 668,
+      "solved": 669,
       "contests": 30,
       "source": "live",
       "contestSource": "live"
@@ -33,7 +33,7 @@
       "rating": null,
       "maxRating": null,
       "rank": null,
-      "solved": 63,
+      "solved": 64,
       "contests": 0,
       "source": "live"
     }
